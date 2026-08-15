@@ -1,0 +1,57 @@
+:root {
+  color-scheme: dark;
+  --navy: #101729;
+  --panel: #19233b;
+  --panel-light: #24304d;
+  --line: #32405e;
+  --text: #f4f7ff;
+  --muted: #98a7c5;
+  --cyan: #51d8e8;
+  --pink: #ff8dad;
+  --gold: #f7c86b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 18% 10%, #25355c 0, transparent 27rem), radial-gradient(circle at 83% 90%, #1f3c56 0, transparent 25rem), var(--navy);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+}
+
+.game-shell { width: min(100%, 570px); padding: 28px 20px; }
+.game-card { padding: clamp(24px, 5vw, 38px); border: 1px solid rgba(131, 157, 206, .22); border-radius: 28px; background: rgba(25, 35, 59, .9); box-shadow: 0 28px 70px rgba(0, 0, 0, .3); }
+.game-header, .scoreboard, .actions { display: flex; align-items: center; }
+.game-header { justify-content: space-between; margin-bottom: 29px; }
+.eyebrow { margin: 0 0 5px; color: var(--cyan); font: 700 .72rem/1 "Space Grotesk", sans-serif; letter-spacing: .14em; }
+h1 { margin: 0; font: 700 clamp(2rem, 7vw, 2.65rem)/1 "Space Grotesk", sans-serif; letter-spacing: -.06em; }
+.icon-button { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 12px; background: transparent; color: var(--muted); cursor: pointer; font-size: 1.45rem; transition: .2s; }
+.icon-button:hover { color: var(--text); border-color: var(--cyan); transform: rotate(-20deg); }
+
+.scoreboard { gap: 10px; justify-content: space-between; margin-bottom: 27px; }
+.score { flex: 1; min-width: 0; padding: 13px 8px; border: 1px solid transparent; border-radius: 14px; background: rgba(10, 16, 31, .26); text-align: center; transition: .25s; }
+.score.active { background: rgba(81, 216, 232, .1); border-color: rgba(81, 216, 232, .5); }
+.score-label { display: block; color: var(--muted); font-size: clamp(.67rem, 2.6vw, .78rem); white-space: nowrap; }
+.score-label i { font-style: normal; font-weight: 700; }
+.player-x .score-label i { color: var(--cyan); }.player-o .score-label i { color: var(--pink); }
+.score strong { display: block; margin-top: 4px; font: 700 1.6rem/1 "Space Grotesk", sans-serif; }
+.draws strong { color: var(--gold); }
+
+.turn-message { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 27px; margin-bottom: 18px; color: var(--muted); font-weight: 600; }
+.turn-mark { font: 700 1.25rem/1 "Space Grotesk", sans-serif; }.turn-mark.x { color: var(--cyan); }.turn-mark.o { color: var(--pink); }
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: min(100%, 410px); margin: auto; }
+.cell { aspect-ratio: 1; border: 1px solid #354460; border-radius: 15px; background: var(--panel-light); color: var(--text); cursor: pointer; font: 700 clamp(2.6rem, 12vw, 4.55rem)/1 "Space Grotesk", sans-serif; transition: background .16s, border-color .16s, transform .16s; }
+.cell:hover:empty { background: #2e3d5d; border-color: #6581ad; transform: translateY(-2px); }
+.cell.x { color: var(--cyan); }.cell.o { color: var(--pink); }
+.cell.winner { border-color: var(--gold); background: rgba(247, 200, 107, .14); box-shadow: 0 0 22px rgba(247, 200, 107, .12); }
+.cell:focus-visible, button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.actions { flex-direction: column; gap: 14px; margin-top: 27px; text-align: center; }
+.primary-button { width: 100%; padding: 15px; border: 0; border-radius: 13px; background: var(--cyan); color: #102032; cursor: pointer; font: 700 1rem "DM Sans", sans-serif; transition: transform .15s, box-shadow .15s; }
+.primary-button:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(81, 216, 232, .28); }.primary-button:active { transform: translateY(0); }
+.actions p { margin: 0; color: var(--muted); font-size: .8rem; }.actions b { color: var(--text); }
+@media (max-width: 410px) { .game-shell { padding: 12px; }.game-card { border-radius: 21px; }.scoreboard { gap: 5px; }.score { padding: 11px 3px; }.board { gap: 7px; }.cell { border-radius: 11px; } }
